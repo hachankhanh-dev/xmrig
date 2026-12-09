@@ -16,15 +16,15 @@ jobs:
       - name: Setup MSYS2
         uses: msys2/setup-msys2@v2
         with:
-          msystem: MINGW64
+          msystem: UCRT64
           update: true
+          suppress-deprecation-warnings: true
           install: >-
-            mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-cmake
-            mingw-w64-x86_64-make
-            mingw-w64-x86_64-libuv
-            mingw-w64-x86_64-openssl
-            mingw-w64-x86_64-hwloc
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-make
+            mingw-w64-ucrt-x86_64-libuv
+            mingw-w64-ucrt-x86_64-openssl
 
       - name: Build
         shell: msys2 {0}
@@ -36,7 +36,10 @@ jobs:
             -DWITH_OPENCL=OFF \
             -DWITH_CUDA=OFF \
             -DWITH_TLS=ON \
-            -DCMAKE_BUILD_TYPE=Release
+            -DWITH_HWLOC=OFF \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_CXX_FLAGS="-fpermissive" \
+            -DCMAKE_C_FLAGS="-fpermissive"
           mingw32-make -j$(nproc)
 
       - name: Upload artifact
