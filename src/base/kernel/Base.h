@@ -25,6 +25,7 @@
 #include "base/kernel/interfaces/IConfigListener.h"
 #include "base/kernel/interfaces/IWatcherListener.h"
 #include "base/tools/Object.h"
+#include "core/config/Config.h"
 
 
 namespace xmrig {
@@ -32,7 +33,6 @@ namespace xmrig {
 
 class Api;
 class BasePrivate;
-class Config;
 class IBaseListener;
 class Process;
 
