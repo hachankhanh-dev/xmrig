@@ -21,12 +21,10 @@
 
 
 #include "base/tools/Object.h"
+#include "core/config/Config.h"
 
 
 namespace xmrig {
-
-
-class Config;
 
 
 class IBaseListener
